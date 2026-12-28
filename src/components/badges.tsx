@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import type { Severity } from '../engine/types';
 
 const TONES = {
-  critical: 'border-critical-line bg-critical-bg text-critical',
-  high: 'border-high-line bg-high-bg text-high',
-  ok: 'border-ok-line bg-ok-bg text-ok',
+  critical: 'border-critical-line bg-critical-bg text-critical-ink',
+  high: 'border-high-line bg-high-bg text-high-ink',
+  ok: 'border-ok-line bg-ok-bg text-ok-ink',
   neutral: 'border-line bg-canvas text-muted',
 } as const;
 

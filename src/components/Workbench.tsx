@@ -34,7 +34,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       onClick={async () => setState((await copyText(text)) ? 'done' : 'failed')}
       className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 text-sm font-bold transition-colors hover:bg-slate-50"
     >
-      {state === 'done' ? <Check className="size-4 animate-pop text-ok" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+      {state === 'done' ? <Check className="size-4 animate-pop text-ok-ink" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       <span aria-live="polite">{state === 'done' ? 'Copied' : state === 'failed' ? 'Copy failed' : label}</span>
     </button>
   );
@@ -79,7 +79,7 @@ export const Workbench = forwardRef<HTMLElement, Props>(function Workbench(
             key={`${finding.id}-${fixed}`}
             role="status"
             className={`animate-pop rounded-full border px-2.5 py-0.5 text-sm tabular-nums ${
-              fixed ? 'border-ok-line bg-ok-bg font-bold text-ok' : 'border-line bg-canvas text-muted'
+              fixed ? 'border-ok-line bg-ok-bg font-bold text-ok-ink' : 'border-line bg-canvas text-muted'
             }`}
           >
             {fixed ? 'Simulating' : 'Would give'}: {impact}
@@ -105,7 +105,7 @@ export const Workbench = forwardRef<HTMLElement, Props>(function Workbench(
               <ArrowRight className="order-2 size-4 text-slate-500" aria-hidden />
               <div className="order-4 text-right">
                 <div className="text-muted">Saved per month</div>
-                <div className="font-bold tabular-nums text-ok">{money(finding.monthlySavings, 2)}</div>
+                <div className="font-bold tabular-nums text-ok-ink">{money(finding.monthlySavings, 2)}</div>
               </div>
             </div>
           )}

@@ -38,7 +38,7 @@ export const RATES: Record<Region, RateCard> = {
   'ap-south-1': {
     ec2Large: { m5: 0.101, c5: 0.085, t3: 0.0896 },
     ec2Gpu: {},
-    rdsLarge: { 'db.m5': 0.207, 'db.r5': 0.29 },
+    rdsLarge: { 'db.m5': 0.253, 'db.r5': 0.285 },
     gp2: 0.114,
     gp3: 0.0912,
     snapshot: 0.05,
@@ -50,7 +50,7 @@ export const RATES: Record<Region, RateCard> = {
   'ap-southeast-2': {
     ec2Large: { m5: 0.12, c5: 0.111, t3: 0.1056 },
     ec2Gpu: { 'g4dn.2xlarge': 0.978, 'g5.12xlarge': 7.374 },
-    rdsLarge: { 'db.m5': 0.236, 'db.r5': 0.3 },
+    rdsLarge: { 'db.m5': 0.247, 'db.r5': 0.3 },
     gp2: 0.12,
     gp3: 0.096,
     snapshot: 0.055,

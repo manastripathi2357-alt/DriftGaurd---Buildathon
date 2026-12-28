@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FindingsQueue, TABS, type Tab } from './components/FindingsQueue';
 import { KpiStrip } from './components/KpiStrip';
 import { LeakageChart } from './components/LeakageChart';
@@ -9,21 +9,14 @@ import { Workbench } from './components/Workbench';
 import { SNAPSHOTS } from './data';
 import { WASTE_30_DAYS_AGO } from './data/trends';
 import { auditSnapshot, computeMetrics } from './engine/audit';
-import type { Finding, Service } from './engine/types';
+import type { Service } from './engine/types';
 import { prefersReducedMotion } from './lib/motion';
 import { buildMarkdownReport, downloadText, reportDate } from './lib/report';
 import { buildScript, scriptName } from './lib/script';
+import { searchFindings } from './lib/search';
+import { loadFixes, saveFixes, type Fixes } from './lib/storage';
 
 const NONE: ReadonlySet<string> = new Set();
-
-function search(findings: Finding[], query: string): Finding[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return findings;
-  // A service name matches that service only. "nat" would otherwise also hit "unattached".
-  const byService = findings.filter((f) => f.service.toLowerCase() === q);
-  if (byService.length > 0) return byService;
-  return findings.filter((f) => [f.title, f.resourceId, f.resourceName, f.arn, f.ruleId].some((v) => v.toLowerCase().includes(q)));
-}
 
 function toggled(set: ReadonlySet<string>, id: string): Set<string> {
   const next = new Set(set);
@@ -37,17 +30,22 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('all');
   const [service, setService] = useState<Service | null>(null);
   const [query, setQuery] = useState('');
-  /** Simulated fixes per environment, so switching back keeps them. */
-  const [fixes, setFixes] = useState<Record<string, ReadonlySet<string>>>({});
+  /** Simulated fixes per environment, kept across switches and refreshes. */
+  const [fixes, setFixes] = useState<Fixes>(loadFixes);
+  useEffect(() => saveFixes(fixes), [fixes]);
   const workbench = useRef<HTMLElement>(null);
 
   const snapshot = SNAPSHOTS.find((s) => s.id === envId) ?? SNAPSHOTS[0];
-  const fixed = fixes[envId] ?? NONE;
   const findings = useMemo(() => auditSnapshot(snapshot), [snapshot]);
+  const fixed = useMemo(() => {
+    const saved = fixes[envId] ?? NONE;
+    // Drops saved IDs that no longer match a finding.
+    return new Set(findings.filter((f) => saved.has(f.id)).map((f) => f.id));
+  }, [fixes, envId, findings]);
   const original = useMemo(() => computeMetrics(findings, NONE), [findings]);
   const metrics = useMemo(() => computeMetrics(findings, fixed), [findings, fixed]);
 
-  const scoped = search(findings, query).filter((f) => !service || f.service === service);
+  const scoped = searchFindings(findings, query).filter((f) => !service || f.service === service);
   const visible = scoped.filter((TABS.find((t) => t.id === tab) ?? TABS[0]).match);
   const selected = findings.find((f) => f.id === selectedId);
   // Follow the filters, so the workbench always shows a finding that is in the queue.

@@ -14,6 +14,10 @@
   --color-line: #e2e8f0;
 
   --color-critical: #dc2626;
+  /* Darker steps for text, at least 4.5:1 on the tints below. */
+  --color-critical-ink: #b91c1c;
+  --color-high-ink: #b45309;
+  --color-ok-ink: #047857;
   --color-critical-bg: #fef2f2;
   --color-critical-line: #fecaca;
   --color-high: #d97706;

@@ -37,14 +37,14 @@ export function KpiStrip({ current, original, costFindings, waste30DaysAgo }: Pr
   const trend = Math.round((current.monthlyWaste / waste30DaysAgo - 1) * 100);
   const saved = original.monthlyWaste - current.monthlyWaste;
   const label = healthLabel(current.healthScore);
-  const scoreColor = current.healthScore >= 85 ? 'text-ok' : current.healthScore >= 60 ? 'text-high' : 'text-critical';
+  const scoreColor = current.healthScore >= 85 ? 'text-ok-ink' : current.healthScore >= 60 ? 'text-high-ink' : 'text-critical-ink';
 
   return (
     <dl aria-label="Key metrics" className="grid gap-3 sm:grid-cols-2 desk:grid-cols-4">
       <Card
         label="Monthly Wasted Spend"
         badge={
-          <Pill tone={saved > 0 ? 'ok' : 'critical'}>
+          <Pill tone={trend <= 0 ? 'ok' : 'critical'}>
             {trend > 0 ? '+' : ''}
             {trend}% {saved > 0 ? 'with simulated fixes' : 'in last 30d'}
           </Pill>
@@ -78,7 +78,7 @@ export function KpiStrip({ current, original, costFindings, waste30DaysAgo }: Pr
             </Pill>
           )
         }
-        note="Over-privileged wildcards & unrotated keys"
+        note="Wildcard access, open trust & public buckets"
       >
         {current.criticalIam} <Unit>Active / {original.criticalIam} Total</Unit>
       </Card>

@@ -86,7 +86,7 @@ function EnvironmentMenu({ snapshots, active, onSelect }: Pick<Props, 'snapshots
                   {s.region} · {s.summary}
                 </span>
               </span>
-              {s.id === active.id && <Check className="size-4 text-ok" aria-hidden />}
+              {s.id === active.id && <Check className="size-4 text-ok-ink" aria-hidden />}
             </button>
           ))}
         </div>
@@ -104,7 +104,7 @@ export function TopBar({ snapshots, active, query, onSelect, onQuery, onExport, 
             <ShieldCheck className="size-5" aria-hidden />
           </span>
           <h1 className="text-xl font-bold tracking-tight">DriftGuard</h1>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ok-line bg-ok-bg px-2 py-0.5 text-xs font-bold text-ok">
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ok-line bg-ok-bg px-2 py-0.5 text-xs font-bold text-ok-ink">
             <span className="size-1.5 rounded-full bg-ok" aria-hidden />
             LIVE AUDIT
           </span>

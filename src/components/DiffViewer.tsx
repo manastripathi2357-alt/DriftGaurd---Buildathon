@@ -33,7 +33,7 @@ function Line({ line, side }: { line: DiffLine | null; side: 'before' | 'after' 
   return (
     <div className={`flex min-w-0 pr-1 ${tint}`}>
       <span className="w-6 shrink-0 select-none pr-1 text-right text-slate-500">{line.number}</span>
-      <span className={`w-3 shrink-0 select-none font-bold ${removed ? 'text-critical' : 'text-ok'}`}>
+      <span className={`w-3 shrink-0 select-none font-bold ${removed ? 'text-critical-ink' : 'text-ok-ink'}`}>
         {line.changed ? (removed ? '-' : '+') : ''}
       </span>
       <code
@@ -46,22 +46,46 @@ function Line({ line, side }: { line: DiffLine | null; side: 'before' | 'after' 
   );
 }
 
+const TITLES = {
+  before: 'Current Drift - Vulnerable/Over-provisioned',
+  after: 'Proposed Least-Privilege / Right-Sized Patch',
+};
+
+/** Side by side where there is room, stacked in narrow containers such as phones. */
 export function DiffViewer({ patch, className = '' }: { patch: Patch; className?: string }) {
   const rows = useMemo(() => diffLines(patch.before, patch.after), [patch]);
+  const heading = 'bg-ink px-3 py-2 text-[13px] font-bold leading-4 text-white';
+  const code = 'py-1.5 font-mono text-[11.5px] leading-5';
   return (
-    <div className={`flex min-h-[240px] flex-1 flex-col overflow-hidden rounded-lg border border-line ${className}`}>
+    <div className={`@container flex min-h-[240px] flex-1 flex-col overflow-hidden rounded-lg border border-line ${className}`}>
       <div
-        className="min-h-0 flex-1 overflow-auto bg-white scroll-thin"
+        className="min-h-0 flex-1 overflow-y-auto bg-white scroll-thin"
         tabIndex={0}
         role="region"
         aria-label={`Changes in ${patch.filename}`}
       >
-        <div className="flex min-h-full min-w-[430px] flex-col">
-          <div className="sticky top-0 z-10 grid grid-cols-2 bg-ink text-[13px] font-bold leading-4 text-white">
-            <div className="border-r border-slate-700 px-3 py-2">Current Drift - Vulnerable/Over-provisioned</div>
-            <div className="px-3 py-2">Proposed Least-Privilege / Right-Sized Patch</div>
+        <div className="@min-[420px]:hidden">
+          {(['before', 'after'] as const).map((side) => (
+            <div key={side}>
+              <div className={`sticky top-0 z-10 ${heading}`}>{TITLES[side]}</div>
+              <div className={code}>
+                {rows
+                  .map((row) => (side === 'before' ? row.left : row.right))
+                  .filter((line) => line !== null)
+                  .map((line) => (
+                    <Line key={line.number} line={line} side={side} />
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="hidden min-h-full flex-col @min-[420px]:flex">
+          <div className="sticky top-0 z-10 grid grid-cols-2">
+            <div className={`border-r border-slate-700 ${heading}`}>{TITLES.before}</div>
+            <div className={heading}>{TITLES.after}</div>
           </div>
-          <div className="relative flex-1 py-1.5 font-mono text-[11.5px] leading-5">
+          <div className={`relative flex-1 ${code}`}>
             <div className="absolute inset-y-0 left-1/2 w-px bg-line" aria-hidden />
             {rows.map((row, i) => (
               <div key={i} className="grid grid-cols-2">

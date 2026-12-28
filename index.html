@@ -5,10 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="DriftGuard audits AWS snapshots for wasted spend and IAM drift, with a ready-to-copy patch for every finding." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DriftGuard: Cloud Cost &amp; IAM Drift Auditor" />
+    <meta property="og:description" content="Finds wasted AWS spend and risky access, with a ready-to-copy patch for every finding." />
+    <meta name="twitter:card" content="summary" />
     <title>DriftGuard: Cloud Cost &amp; IAM Drift Auditor</title>
+    <script>
+      // Say so when a file fails to download, instead of leaving an empty page.
+      window.addEventListener(
+        'error',
+        function (event) {
+          var boot = document.getElementById('boot');
+          if (!boot || !event.target || event.target.tagName !== 'SCRIPT') return;
+          boot.textContent = 'DriftGuard could not finish loading. Check your connection. ';
+          var button = document.createElement('button');
+          button.textContent = 'Reload';
+          button.style.cssText = 'display:block;margin:16px auto;padding:8px 18px;border:0;border-radius:8px;background:#0F172A;color:#fff;font:inherit;cursor:pointer';
+          button.onclick = function () { location.reload(); };
+          boot.appendChild(button);
+        },
+        true
+      );
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- React replaces this once the app has loaded. -->
+      <div id="boot" role="status" style="padding: 20vh 24px; text-align: center; font: 16px/1.5 Calibri, 'Segoe UI', Arial, sans-serif; color: #475569">
+        Loading DriftGuard…
+      </div>
+    </div>
+    <noscript>DriftGuard needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

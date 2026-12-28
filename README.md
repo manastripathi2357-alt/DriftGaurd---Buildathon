@@ -4,6 +4,8 @@
 
 DriftGuard scans an AWS environment snapshot, finds wasted spend and risky access, shows the math behind each finding, and gives you the exact patch to fix it.
 
+**[Live demo](https://drift-gaurd-buildathon.vercel.app)**
+
 Built for the Ghanex End-of-Year Buildathon 2026, in the Software Development & Business Automation track.
 
 ## The problem
@@ -26,7 +28,7 @@ Most tools stop at a list of warnings. The engineer still has to work out what e
 - **Drift topology.** A service map colored by the worst open finding. Click a service to filter the queue.
 - **Findings queue.** Filter by critical, cost or IAM, and search by resource ID, service or title.
 - **Remediation workbench.** Root cause, cost math and a side-by-side diff, as Terraform or as configuration JSON. Copy the patch, or download a shell script.
-- **Simulated fixes.** Toggle a fix and the KPIs, topology, chart and queue update at once.
+- **Simulated fixes.** Toggle a fix and the KPIs, topology, chart and queue update at once. Your browser remembers them after a refresh.
 - **Reports.** Download a Markdown report, or print a clean PDF.
 
 ## Architecture

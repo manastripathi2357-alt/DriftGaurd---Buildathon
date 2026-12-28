@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SNAPSHOTS } from '../data';
 import { diffLines } from '../lib/diff';
 import { buildScript } from '../lib/script';
+import { searchFindings } from '../lib/search';
 import { auditSnapshot, computeMetrics } from './audit';
 import { rightSize } from './pricing';
 
@@ -80,5 +81,27 @@ it('aligns changed lines side by side', () => {
   expect(rows[1]).toEqual({
     left: { number: 2, text: 'b', changed: true },
     right: { number: 2, text: 'x', changed: true },
+  });
+});
+
+describe('search', () => {
+  const findings = auditSnapshot(SNAPSHOTS[0]);
+  const rules = (q: string) => searchFindings(findings, q).map((f) => f.ruleId);
+
+  it('finds the words the interface uses', () => {
+    expect(rules('wildcard')).toEqual(['IAM-001', 'IAM-002', 'IAM-003']);
+    expect(rules('unrotated')).toEqual(['IAM-006']);
+    expect(rules('high')).toHaveLength(7);
+    expect(rules('medium')).toHaveLength(5);
+    expect(rules('database')).toHaveLength(3);
+  });
+
+  it('keeps service names and IDs exact', () => {
+    expect(rules('nat')).toEqual(['NAT-002']);
+    expect(rules('ec2')).toEqual(['EC2-002']);
+    expect(searchFindings(findings, 'i-0b72').map((f) => f.resourceName)).toEqual(['ledger-batch-worker']);
+    expect(rules('zzz')).toEqual([]);
+    expect(rules('***')).toEqual([]);
+    expect(rules(' ')).toHaveLength(16);
   });
 });
